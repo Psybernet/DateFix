@@ -18,6 +18,7 @@ src-tauri             Desktop app backend (main.rs), tauri.conf.json,
 ui                    Interface: index.html, styles.css, main.js. Plain
                       HTML/CSS/JS, no framework, no bundler (withGlobalTauri)
 docs/screenshot.png   README screenshot
+DateFix.lnk           Local shortcut to target\release\DateFix.exe (not in git)
 ```
 
 The app and the CLI must both go through `datefix-core`, so they always
@@ -74,6 +75,18 @@ window fails with "resource in use", an old msedgewebview2.exe still holds
   consistent with `ui/styles.css` tokens. The agreed mockup is
   docs/ui-concepts/concepts-v2.html (open it with #list, #tree, #history,
   #recover or #list-light).
+
+## App icon
+
+`src-tauri/icons/source.png` (1024 px, transparent corners) is the master.
+After changing it, regenerate the sizes in a scratch folder and copy only
+the ones tauri.conf.json uses, plus the title-bar logo:
+
+```bash
+npx @tauri-apps/cli@2 icon src-tauri/icons/source.png -o <scratch>
+# copy 32x32, 64x64, 128x128, 128x128@2x, icon.ico, icon.png to src-tauri/icons
+# and 64x64.png to ui/icon.png
+```
 
 ## Releasing
 
