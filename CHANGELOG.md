@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.1 (2026-12-23)
 
 - A new app icon to match the 2.2 look: a calendar page with a purple tick on a dark tile.
 
